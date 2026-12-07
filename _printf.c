@@ -66,6 +66,10 @@ int print_arg(char letter, va_list *args)
 	if (letter == 's')
 		return (print_str(va_arg(*args, char *)));
 
+	/* %d and %i both mean a signed whole number in base 10 */
+	if (letter == 'd' || letter == 'i')
+		return (print_int(va_arg(*args, int)));
+
 	/* %% uses no argument: it just prints one % */
 	if (letter == '%')
 		return (_putchar('%'));
