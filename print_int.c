@@ -9,17 +9,17 @@
 
 int print_int(int n)
 {
-	/* the largest int has 10 digits, so 10 slots are enough */
+	/* largest int has 10 digits, so 10 slots are enough */
 	char box[10];
 
-	/* unsigned = never negative, so -2147483648 can be flipped safely */
+	/* unsigned = never negative */
 	unsigned int num;
 	int pos;
 	int count;
 
 	count = 0;
 
-	/* negative: write minus sign, then work with the positive */
+	/* negative: write minus sign, then work with positive */
 	if (n < 0)
 	{
 		count += _putchar('-');
@@ -30,7 +30,7 @@ int print_int(int n)
 	else
 		num = n;
 
-	/* pos starts one past the last slot, so the first step lands on 9 */
+	/* pos starts one past last slot, so first step lands on 9 */
 	pos = 10;
 
 	/* do-while runs once even for 0, so 0 still prints one digit */
@@ -40,12 +40,12 @@ int print_int(int n)
 		/* num % 10 = last digit; adding '0' turns 7 into char '7' */
 		box[pos] = '0' + num % 10;
 
-		/* num / 10 drops the last digit */
+		/* num / 10 drops last digit */
 		num = num / 10;
 
 	} while (num != 0);
 
-	/* the box was filled from the right, so read it left to right */
+	/* box was filled from the right, so read it left to right */
 	while (pos < 10)
 	{
 		count += _putchar(box[pos]);
