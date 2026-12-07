@@ -35,7 +35,7 @@ int print_str(char *s)
 	if (s == NULL)
 		s = "(null)";
 
-	/* '\0' is the null byte: it marks the end of every string */
+	/* '\0' is null byte */
 	while (s[i] != '\0')
 	{
 		_putchar(s[i]);
@@ -47,8 +47,8 @@ int print_str(char *s)
 
 /**
  * print_arg - prints one conversion
- * @letter: letter found after the %
- * @args: pointer to the argument list
+ * @letter: letter found after %
+ * @args: pointer to argument list
  *
  * Return: number of characters printed
  */
@@ -90,7 +90,7 @@ int print_arg(char letter, va_list *args)
 
 int _printf(const char *format, ...)
 {
-	/* va_list = variable argument list: the pile of extras behind ... */
+	/* va_list = variable argument list: pile of extras behind ... */
 	va_list args;
 	int i;
 	int count;
@@ -98,6 +98,7 @@ int _printf(const char *format, ...)
 	/* no format string at all is an error */
 	if (format == NULL)
 		return (-1);
+
 	i = 0;
 	count = 0;
 
@@ -111,10 +112,10 @@ int _printf(const char *format, ...)
 			count += _putchar(format[i]);
 		else
 		{
-			/* move past the % to look at the letter */
+			/* move past % to look at letter */
 			i++;
 
-			/* % at the very end is an error, like the C library */
+			/* % at the very end is an error, like C library */
 			if (format[i] == '\0')
 			{
 				/* every va_start needs a va_end, even here */
