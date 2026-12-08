@@ -5,7 +5,6 @@
  * @c: character to write
  *
  * Return: 1 on success, -1 on error
- * fd: file descriptor
  */
 
 int _putchar(char c)
