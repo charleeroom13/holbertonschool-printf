@@ -2,17 +2,21 @@
 .\" .TH sets the page header: name, section 3 (library functions),
 .\" date, source, and manual title.
 .TH _PRINTF 3 "December 2026" "Holberton School" "Library Functions Manual"
+
 .\" .SH starts a section. NAME must be one line: name \- short summary.
 .SH NAME
 _printf \- print formatted output to standard output
+
 .\" .nf turns off line filling so lines stay as typed. .fi turns it back on.
 .\" .BI prints its first argument in bold and the next in italics.
+
 .SH SYNOPSIS
 .nf
 #include "main.h"
 .sp
 .BI "int _printf(const char *" format ", ...);"
 .fi
+
 .\" .PP starts a new paragraph. .TP gives a tag, then its text on the next line.
 .\" .B prints in bold and .I prints in italics. \- is a plain minus sign.
 .SH DESCRIPTION
@@ -22,8 +26,10 @@ writes output to standard output, stream shown on screen.
 It follows string
 .IR format ,
 which is made of ordinary characters and conversion specifications.
+
 .PP
 Ordinary characters are copied to output unchanged.
+
 .PP
 A conversion specification starts with
 .B %
@@ -31,9 +37,11 @@ and ends with a conversion specifier letter. Each specifier that uses
 a value takes next argument after
 .IR format ,
 in order. These specifiers are handled:
+
 .TP
 .B c
 Prints argument as a single character.
+
 .TP
 .B s
 Prints argument as a string, up to but not including the ending
@@ -41,33 +49,40 @@ null byte. A
 .B NULL
 string prints as
 .BR (null) .
+
 .TP
 .B d
 Prints argument as a signed decimal (base 10) integer.
+
 .TP
 .B i
 Same as
 .BR d .
+
 .TP
 .B %
 Prints one percent sign. No argument is used.
+
 .PP
 If the letter after
 .B %
 is not one of the above, both
 .B %
 and that letter are printed unchanged, and no argument is used.
+
 .PP
 Flag characters, field width, precision and length modifiers are not
 handled. Output is not buffered: each character is sent with
 .BR write (2)
 as soon as ready.
+
 .\" Our page says what OUR function does, not what the C library does.
 .SH RETURN VALUE
 On success,
 .B _printf
 returns number of characters printed, not counting the ending
 null byte.
+
 .PP
 It returns \-1 if
 .I format
@@ -77,27 +92,33 @@ or if
 .I format
 ends with a single
 .BR % .
+
 .\" \e prints one backslash, so \en shows as \n in the page.
 .SH EXAMPLES
 The call below prints
 .B Charlee is 29 (100%)
 followed by a newline, and returns 21.
+
 .PP
 .nf
 _printf("%s is %d (100%%)\en", "Charlee", 29);
 .fi
+
 .SH BUGS
 Failed calls to
 .BR write (2)
 are not checked.
+
 .PP
 If
 .I format
 ends with a single
 .BR % ,
 characters before it are still printed before \-1 is returned.
+
 .SH SEE ALSO
 .BR write (2),
 .BR stdarg (3)
+
 .SH AUTHOR
 Charlee
