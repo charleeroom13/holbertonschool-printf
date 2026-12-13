@@ -14,7 +14,7 @@ int print_str(va_list *args)
 
 	count = 0;
 
-	str = va_arg(*args, char*);
+	str = va_arg(*args, char *);
 
 	if (str == NULL)
 	{
@@ -23,7 +23,7 @@ int print_str(va_list *args)
 
 	while (*str != '\0')
 	{
-		if (write(1, str, 1) == -1)
+		if (write(1, str, 1) != 1)
 		{
 			return (-1);
 		}
@@ -51,9 +51,9 @@ int print_char(va_list *args)
 
 /**
  * handle_conversion - returns a function based on the specifier
- * @specfier: the type of character
+ * @specifier: the type of character
  *
- * Return: a pointer to the address of the function pointer else NULL
+ * Return: pointer to the corresponding function, or NULL
  */
 int (*handle_conversion(char specifier))(va_list *args)
 {
@@ -72,7 +72,42 @@ int (*handle_conversion(char specifier))(va_list *args)
 	return (NULL);
 }
 
+/**
+ * process_conversion - processes conversion when you encounter %
+ * @format: pointer to the current position in the format string
+ * @args: address of the original argument
+ *
+ * Return: Returns number of bytes written, or -1 on error
+ */
+int process_conversion(const char *format, va_list *args)
+{
+	int (*print)(va_list *args);
 
+	if (*(format + 1) == '\0')
+	{
+		return (-1);
+	}
+
+	print = handle_conversion(*(format + 1));
+
+	if (print != NULL)
+	{
+		return (print(args));
+	}
+	else if (*(format + 1) == '%')
+	{
+		return (write(1, format, 1));
+	}
+	else
+	{
+		if (write(1, format, 2) != 2)
+		{
+			return (-1);
+		}
+
+		return (2);
+	}
+}
 
 /**
  * _printf - Produces the output according to the format
@@ -85,7 +120,6 @@ int _printf(const char *format, ...)
 	va_list args;
 	int tot_count; /* Total count to return */
 	int count; /* Count for specific specifier */
-	int (*print)(va_list *args);
 
 	tot_count = 0;
 
@@ -100,33 +134,11 @@ int _printf(const char *format, ...)
 	{
 		if (*format == '%')
 		{
-			if (*(format + 1) == '\0')
-			{
-				va_end(args);
-				return (-1);
-			}
-
-			print = handle_conversion(*(format+1));
-
-			if (print != NULL)
-			{
-				count = print(&args);
-			}
-			else if (*(format + 1) == '%')
-			{
-				count = write(1, format, 1);
-			}
-			else
-			{
-				count = write(1, format, 2);
-				if (count != 2)
-					count = -1;
-			}
-
+			count = process_conversion(format, &args);
 			format++;
 		}
 		else
-		{	
+		{
 			count = write(1, format, 1);
 		}
 
@@ -136,11 +148,12 @@ int _printf(const char *format, ...)
 			return (-1);
 		}
 
-		tot_count = tot_count + count;
+		tot_count += count;
 		format++;
 	}
 
 	va_end(args);
 	return (tot_count);
 }
+
 
