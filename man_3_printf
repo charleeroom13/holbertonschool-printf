@@ -1,0 +1,36 @@
+.TH _printf "December 2026"
+
+.SH NAME
+_printf \- produces formatted output
+
+.SH SYNOPSIS
+.nf
+#include "main.h"
+
+int _printf(const char *format, ...);
+.fi
+
+.SH DESCRIPTION
+The _printf function produces formatted output and writes it to standard output.
+
+.SH CONVERSION SPECIFIERS
+.TP
+.B %s
+Prints a string.
+
+.TP 
+.B %%
+Prints a percentage sign.
+
+.TP
+.B %d
+Prints a signed deecimal integer.
+
+.TP
+.B %i
+Prints a signed decimal integer.
+
+.SH RETURN VALUE
+Returns the number of bytes printed.
+Returns -1 if an error occurs. 
+
