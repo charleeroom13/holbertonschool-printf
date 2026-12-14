@@ -53,3 +53,13 @@ int print_int(int n)
 	}
 	return (count);
 }
+
+/**
+ * We write the minus first, then flip the number to positive, because
+ * the digit math (% 10 and / 10) gives wrong digits for negative numbers,
+ * and the minus has to come before the digits on the screen.
+ *
+ * In C, % keeps the sign of the number being divided. So -42 % 10 is -2, not 2
+ * Then '0' + (-2) is code 48 - 2 = 46, which is ., not a digit.
+ * Without the flip, -42 would print junk like -,.
+ */
