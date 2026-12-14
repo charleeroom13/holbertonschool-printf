@@ -133,10 +133,12 @@ int _printf(const char *format, ...)
 	if (format == NULL) /* no format string at all is an error */
 		return (-1);
 
-	i = 0;
-	count = 0;
+	i = 0; /* position in format string */
+	count = 0; /* characters printed (return value) */
 
-	va_start(args, format); /* va_start opens pile; it needs last named parameter */
+	/* va_start = variable argument start: opens the pile of extras */
+	/* it needs the last named parameter (format) to find the extras */
+	va_start(args, format);
 
 	while (format[i] != '\0')
 	{
